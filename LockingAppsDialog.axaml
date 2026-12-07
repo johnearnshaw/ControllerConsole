@@ -1,0 +1,137 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ControllerConsole.LockingAppsDialog"
+        Title="Applications Using Controller"
+        Width="660"
+        Height="500"
+        MinWidth="560"
+        MinHeight="400"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" Margin="20">
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,12">
+            <TextBlock x:Name="TitleTextBlock"
+                       Text="Controller is currently in use"
+                       FontSize="18"
+                       FontWeight="SemiBold"
+                       TextWrapping="Wrap" />
+            <TextBlock x:Name="DescriptionTextBlock"
+                       FontSize="12.5"
+                       Opacity="0.78"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+
+        <!-- Diagnostic / Target Info -->
+        <Border x:Name="DiagnosticBorder"
+                Grid.Row="1"
+                CornerRadius="6"
+                Padding="10,8"
+                Margin="0,0,0,12"
+                Background="#20F59E0B"
+                BorderBrush="#77F59E0B"
+                BorderThickness="1">
+            <TextBlock x:Name="DiagnosticTextBlock"
+                       FontSize="11.5"
+                       TextWrapping="Wrap" />
+        </Border>
+
+        <!-- Detected Locking Apps List -->
+        <Border Grid.Row="2"
+                CornerRadius="8"
+                BorderThickness="1"
+                BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                Background="{DynamicResource SystemControlBackgroundAltMediumLowBrush}">
+            <Grid>
+                <ScrollViewer x:Name="AppsScrollViewer"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled"
+                              Padding="10">
+                    <StackPanel x:Name="AppsPanel" Spacing="6" />
+                </ScrollViewer>
+
+                <StackPanel x:Name="EmptyAppsPanel"
+                            IsVisible="False"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Center"
+                            Spacing="6"
+                            Margin="20">
+                    <TextBlock x:Name="EmptyTitleTextBlock"
+                               Text="No applications are holding an open handle"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Center" />
+                    <TextBlock x:Name="EmptySubtitleTextBlock"
+                               FontSize="12"
+                               Opacity="0.72"
+                               TextWrapping="Wrap"
+                               TextAlignment="Center"
+                               MaxWidth="460"
+                               Text="A kernel driver or Windows service may still be holding this device. You can try Restart Driver, Retry Disable, or Restart PC." />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Options & Status -->
+        <Grid Grid.Row="3" ColumnDefinitions="*,Auto" Margin="0,12,0,10">
+            <StackPanel Grid.Column="0" Spacing="4">
+                <CheckBox x:Name="AutoRelaunchCheckBox"
+                          Content="Automatically relaunch closed applications after disabling (Windows Explorer always reloads)"
+                          IsChecked="True" />
+                <TextBlock x:Name="ActionStatusTextBlock"
+                           FontSize="12"
+                           Opacity="0.82"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+
+            <Button x:Name="RescanButton"
+                    Grid.Column="1"
+                    Content="Rescan"
+                    Padding="12,5"
+                    VerticalAlignment="Top"
+                    Margin="10,0,0,0"
+                    Click="RescanButton_Click" />
+        </Grid>
+
+        <!-- Action Buttons (WrapPanel so buttons never clip even on smaller screens) -->
+        <Grid Grid.Row="4" ColumnDefinitions="Auto,*">
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Button x:Name="RestartDriverButton"
+                        Content="Restart Driver"
+                        ToolTip.Tip="Cycle disable/enable on the controller driver to clear stuck handle states"
+                        Padding="11,6"
+                        Click="RestartDriverButton_Click" />
+                <Button x:Name="RestartPcButton"
+                        Content="Restart PC..."
+                        ToolTip.Tip="Restart Windows to apply pending driver changes (asks for confirmation first)"
+                        Padding="11,6"
+                        Click="RestartPcButton_Click" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="1"
+                        Orientation="Horizontal"
+                        Spacing="8"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center">
+                <Button x:Name="DisableUsbParentButton"
+                        Content="Disable Parent USB"
+                        IsVisible="False"
+                        Padding="11,6"
+                        Click="DisableUsbParentButton_Click" />
+                <Button x:Name="RetryButton"
+                        Content="Retry"
+                        Padding="11,6"
+                        Click="RetryButton_Click" />
+                <Button x:Name="CloseAndDisableButton"
+                        Content="Close Selected &amp; Disable"
+                        Classes="accent"
+                        Padding="13,6"
+                        Click="CloseAndDisableButton_Click" />
+                <Button x:Name="CancelButton"
+                        Content="Close"
+                        Padding="11,6"
+                        Click="CancelButton_Click" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

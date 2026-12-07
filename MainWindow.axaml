@@ -1,0 +1,584 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1060" d:DesignHeight="780"
+        x:Class="ControllerConsole.MainWindow"
+        Title="Controller Console - The Gaming Device Manager"
+        Width="1060"
+        Height="780"
+        MinWidth="640"
+        MinHeight="460"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto" Margin="16,12,16,10">
+        <!-- Header -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,10" ColumnSpacing="12">
+            <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" HorizontalAlignment="Left" VerticalAlignment="Center">
+                    <TextBlock Grid.Column="0"
+                               Text="Controller Console"
+                               FontSize="20"
+                               FontWeight="SemiBold"
+                               TextTrimming="CharacterEllipsis"
+                               VerticalAlignment="Center" />
+                    <Border x:Name="GamingDeviceManagerBadge"
+                            Grid.Column="1"
+                            CornerRadius="10"
+                            Padding="8,2"
+                            VerticalAlignment="Center"
+                            Background="#2438BDF8"
+                            BorderBrush="#7738BDF8"
+                            BorderThickness="1">
+                        <TextBlock Text="Gaming Device Manager"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Foreground="#38BDF8"
+                                   TextTrimming="CharacterEllipsis" />
+                    </Border>
+                </Grid>
+                <TextBlock Text="Live game controller telemetry, multiplayer light gun detection, and instant driver-level hardware control."
+                           FontSize="12"
+                           Opacity="0.72"
+                           TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="1"
+                        Orientation="Horizontal"
+                        Spacing="6"
+                        VerticalAlignment="Center">
+                <!-- Compact Square Circular-Arrow Refresh Button -->
+                <Button x:Name="RefreshButton"
+                        Width="32"
+                        Height="32"
+                        Padding="0"
+                        CornerRadius="7"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        ToolTip.Tip="Refresh devices"
+                        Click="RefreshButton_Click">
+                    <Viewbox Width="15" Height="15" Stretch="Uniform">
+                        <Canvas Width="24" Height="24">
+                            <Path Data="M 21,12 A 9,9 0 1 1 18.36,5.64 L 21,8 M 21,3 L 21,8 L 16,8"
+                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                  StrokeThickness="2.2"
+                                  StrokeLineCap="Round"
+                                  StrokeJoin="Round" />
+                        </Canvas>
+                    </Viewbox>
+                </Button>
+
+                <!-- 3-Dot Overflow Menu (Search, Show Disconnected, Dark Mode, Exit) -->
+                <Button x:Name="MainMenuButton"
+                        Width="32"
+                        Height="32"
+                        Padding="0"
+                        CornerRadius="7"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        ToolTip.Tip="Search, display options &amp; exit">
+                    <Button.Flyout>
+                        <Flyout Placement="BottomEdgeAlignedRight">
+                            <StackPanel Width="246" Spacing="10" Margin="2">
+                                <!-- SearchBox at top with no title -->
+                                <TextBox x:Name="SearchBox"
+                                         PlaceholderText="Filter devices, VID/PID..."
+                                         FontSize="12"
+                                         TextChanged="SearchBox_TextChanged" />
+
+                                <!-- Show Disconnected Toggle -->
+                                <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+                                    <TextBlock Grid.Column="0"
+                                               Text="Show disconnected"
+                                               FontSize="12.5"
+                                               VerticalAlignment="Center" />
+                                    <ToggleSwitch x:Name="ShowDisconnectedToggleSwitch"
+                                                  Grid.Column="1"
+                                                  IsChecked="True"
+                                                  OnContent=""
+                                                  OffContent=""
+                                                  MinWidth="44"
+                                                  Padding="0"
+                                                  VerticalAlignment="Center"
+                                                  IsCheckedChanged="ShowDisconnectedToggleSwitch_IsCheckedChanged" />
+                                </Grid>
+
+                                <!-- Dark Mode Toggle -->
+                                <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+                                    <TextBlock Grid.Column="0"
+                                               Text="Dark Mode"
+                                               FontSize="12.5"
+                                               VerticalAlignment="Center" />
+                                    <ToggleSwitch x:Name="DarkModeToggleSwitch"
+                                                  Grid.Column="1"
+                                                  OnContent=""
+                                                  OffContent=""
+                                                  MinWidth="44"
+                                                  Padding="0"
+                                                  VerticalAlignment="Center"
+                                                  IsCheckedChanged="DarkModeToggleSwitch_IsCheckedChanged" />
+                                </Grid>
+
+                                <!-- Separator -->
+                                <Border Height="1"
+                                        Margin="0,2"
+                                        Background="{DynamicResource SystemControlForegroundBaseLowBrush}" />
+
+                                <!-- Exit Controller Console -->
+                                <Button Content="Exit Controller Console"
+                                        HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Left"
+                                        Padding="10,6"
+                                        FontSize="12.5"
+                                        Foreground="#EF4444"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        Click="ExitButton_Click" />
+                            </StackPanel>
+                        </Flyout>
+                    </Button.Flyout>
+                    <Canvas Width="16" Height="16">
+                        <Ellipse Canvas.Left="6.5" Canvas.Top="1.5" Width="3" Height="3"
+                                 Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        <Ellipse Canvas.Left="6.5" Canvas.Top="6.5" Width="3" Height="3"
+                                 Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                        <Ellipse Canvas.Left="6.5" Canvas.Top="11.5" Width="3" Height="3"
+                                 Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                    </Canvas>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- Elevation Warning Banner -->
+        <Border x:Name="ElevationBanner"
+                Grid.Row="1"
+                IsVisible="False"
+                CornerRadius="8"
+                Padding="12,8"
+                Margin="0,0,0,8"
+                Background="#26F59E0B"
+                BorderBrush="#88F59E0B"
+                BorderThickness="1">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <TextBlock Grid.Column="0"
+                           TextWrapping="Wrap"
+                           VerticalAlignment="Center"
+                           FontSize="12"
+                           Text="Running without Administrator privileges. Toggling devices or scanning locked handles requires Administrator rights." />
+                <Button Grid.Column="1"
+                        Content="Restart as Admin"
+                        Padding="12,5"
+                        Click="RestartAdminButton_Click" />
+            </Grid>
+        </Border>
+
+        <!-- Relaunch Closed Apps Banner -->
+        <Border x:Name="RelaunchBanner"
+                Grid.Row="2"
+                IsVisible="False"
+                CornerRadius="8"
+                Padding="12,8"
+                Margin="0,0,0,8"
+                Background="#243B82F6"
+                BorderBrush="#883B82F6"
+                BorderThickness="1">
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                <TextBlock x:Name="RelaunchBannerText"
+                           Grid.Column="0"
+                           TextWrapping="Wrap"
+                           VerticalAlignment="Center"
+                           FontSize="12" />
+                <Button Grid.Column="1"
+                        Content="Relaunch Apps"
+                        Padding="12,5"
+                        Click="RelaunchPendingAppsButton_Click" />
+                <Button Grid.Column="2"
+                        Content="Dismiss"
+                        Padding="10,5"
+                        Click="DismissRelaunchBannerButton_Click" />
+            </Grid>
+        </Border>
+
+        <!-- Resizable Horizontal Split Panel -->
+        <Grid x:Name="MainSplitGrid" Grid.Row="3">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="1.1*" MinHeight="170" />
+                <RowDefinition Height="12" />
+                <RowDefinition Height="1.0*" MinHeight="190" />
+            </Grid.RowDefinitions>
+
+            <!-- TOP HALF: Tabbed Scrollable Device List -->
+            <Border Grid.Row="0"
+                    CornerRadius="10"
+                    BorderThickness="1"
+                    BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                    Background="{DynamicResource SystemControlBackgroundAltMediumLowBrush}">
+                <Grid RowDefinitions="Auto,Auto,*">
+                    <!-- Tab Header Bar -->
+                    <Border Grid.Row="0"
+                            BorderThickness="0,0,0,1"
+                            BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                            Padding="10,8,12,8">
+                        <Grid x:Name="TabHeaderGrid" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <StackPanel x:Name="TabButtonsPanel" Grid.Column="0" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                <Button x:Name="GameControllersTabButton"
+                                        Content="Game Controllers (0)"
+                                        Padding="13,6"
+                                        FontSize="12.5"
+                                        FontWeight="SemiBold"
+                                        CornerRadius="7"
+                                        Click="TabButton_Click"
+                                        Tag="GameControllers" />
+                                <Button x:Name="AllInputDevicesTabButton"
+                                        Content="All Input Devices (0)"
+                                        Padding="13,6"
+                                        FontSize="12.5"
+                                        FontWeight="SemiBold"
+                                        CornerRadius="7"
+                                        Click="TabButton_Click"
+                                        Tag="AllInputDevices" />
+                                <Button x:Name="AllDevicesTabButton"
+                                        Content="All Devices (0)"
+                                        Padding="13,6"
+                                        FontSize="12.5"
+                                        FontWeight="SemiBold"
+                                        CornerRadius="7"
+                                        Click="TabButton_Click"
+                                        Tag="AllDevices" />
+                                <Button x:Name="UnknownDevicesTabButton"
+                                        Content="⚠ Unknown (0)"
+                                        IsVisible="False"
+                                        Padding="13,6"
+                                        FontSize="12.5"
+                                        FontWeight="SemiBold"
+                                        CornerRadius="7"
+                                        Click="TabButton_Click"
+                                        Tag="UnknownDevices" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <Border x:Name="VrHeaderBadge"
+                                        IsVisible="False"
+                                        CornerRadius="10"
+                                        Padding="8,3"
+                                        Background="#268B5CF6"
+                                        BorderBrush="#998B5CF6"
+                                        BorderThickness="1"
+                                        VerticalAlignment="Center">
+                                    <TextBlock x:Name="VrHeaderBadgeText"
+                                               FontSize="11.5"
+                                               FontWeight="SemiBold"
+                                               Foreground="#A78BFA"
+                                               TextTrimming="CharacterEllipsis" />
+                                </Border>
+                                <Border x:Name="LightGunHeaderBadge"
+                                        IsVisible="False"
+                                        CornerRadius="10"
+                                        Padding="8,3"
+                                        Background="#26F43F5E"
+                                        BorderBrush="#99F43F5E"
+                                        BorderThickness="1"
+                                        VerticalAlignment="Center">
+                                    <TextBlock x:Name="LightGunHeaderBadgeText"
+                                               FontSize="11.5"
+                                               FontWeight="SemiBold"
+                                               Foreground="#FB7185" />
+                                </Border>
+                                <TextBlock x:Name="ListSelectionHintText"
+                                           Text="Click a device for inspector"
+                                           FontSize="11.5"
+                                           Opacity="0.62"
+                                           TextTrimming="CharacterEllipsis"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Optional Category Filter Bar (visible on All Devices / All Input Devices) -->
+                    <Border x:Name="CategoryFilterBar"
+                            Grid.Row="1"
+                            IsVisible="False"
+                            BorderThickness="0,0,0,1"
+                            BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                            Padding="10,6">
+                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                            <StackPanel x:Name="CategoryFilterChipsPanel"
+                                        Orientation="Horizontal"
+                                        Spacing="6" />
+                        </ScrollViewer>
+                    </Border>
+
+                    <!-- Scrollable Device Cards List -->
+                    <Grid Grid.Row="2">
+                        <ScrollViewer x:Name="DevicesScrollViewer"
+                                      VerticalScrollBarVisibility="Auto"
+                                      HorizontalScrollBarVisibility="Disabled"
+                                      Padding="10">
+                            <StackPanel x:Name="DevicesPanel" Spacing="7" />
+                        </ScrollViewer>
+
+                        <StackPanel x:Name="EmptyStatePanel"
+                                    IsVisible="False"
+                                    VerticalAlignment="Center"
+                                    HorizontalAlignment="Center"
+                                    Spacing="6"
+                                    Margin="24">
+                            <TextBlock x:Name="EmptyStateTitle"
+                                       Text="No devices found"
+                                       FontSize="15.5"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Center" />
+                            <TextBlock x:Name="EmptyStateSubtitle"
+                                       Text="Connect a device or adjust your filter settings."
+                                       FontSize="12"
+                                       Opacity="0.7"
+                                       TextWrapping="Wrap"
+                                       TextAlignment="Center"
+                                       MaxWidth="460" />
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- HORIZONTAL RESIZE SPLITTER -->
+            <GridSplitter x:Name="MainGridSplitter"
+                          Grid.Row="1"
+                          ResizeDirection="Rows"
+                          Background="Transparent"
+                          HorizontalAlignment="Stretch"
+                          VerticalAlignment="Stretch"
+                          Cursor="SizeNorthSouth"
+                          DragCompleted="MainGridSplitter_DragCompleted">
+                <GridSplitter.Template>
+                    <ControlTemplate>
+                        <Grid Background="Transparent" Height="12">
+                            <Border Width="54"
+                                    Height="4"
+                                    CornerRadius="2"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Background="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                                    Opacity="0.7" />
+                        </Grid>
+                    </ControlTemplate>
+                </GridSplitter.Template>
+            </GridSplitter>
+
+            <!-- BOTTOM HALF: Dynamic Live Visualizer / Overview / Selected Device Inspector -->
+            <Border Grid.Row="2"
+                    CornerRadius="10"
+                    BorderThickness="1"
+                    BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                    Background="{DynamicResource SystemControlBackgroundAltMediumLowBrush}">
+                <Grid RowDefinitions="Auto,*">
+                    <!-- Bottom Panel Header -->
+                    <Border Grid.Row="0"
+                            BorderThickness="0,0,0,1"
+                            BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                            Padding="14,8">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <Grid Grid.Column="0" ColumnDefinitions="Auto,*" ColumnSpacing="10" VerticalAlignment="Center">
+                                <TextBlock x:Name="BottomPanelTitle"
+                                           Grid.Column="0"
+                                           Text="Live Connected &amp; Enabled Controllers"
+                                           FontSize="14"
+                                           FontWeight="SemiBold"
+                                           VerticalAlignment="Center"
+                                           TextTrimming="CharacterEllipsis"
+                                           MaxWidth="360" />
+                                <TextBlock x:Name="BottomPanelSubtitle"
+                                           Grid.Column="1"
+                                           Text="Press buttons or move analog sticks to identify each controller"
+                                           FontSize="11.5"
+                                           Opacity="0.65"
+                                           VerticalAlignment="Center"
+                                           TextTrimming="CharacterEllipsis" />
+                            </Grid>
+
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <Border x:Name="LivePollingBadge"
+                                        CornerRadius="10"
+                                        Padding="8,2"
+                                        Background="#2222C55E"
+                                        BorderBrush="#7722C55E"
+                                        BorderThickness="1"
+                                        VerticalAlignment="Center">
+                                    <TextBlock x:Name="LivePollingBadgeText"
+                                               Text="● LIVE INPUT"
+                                               FontSize="10.5"
+                                               FontWeight="Bold"
+                                               Foreground="#22C55E" />
+                                </Border>
+                                <Button x:Name="ClearSelectionButton"
+                                        Content="← Back to Overview"
+                                        IsVisible="False"
+                                        Padding="10,4"
+                                        FontSize="12"
+                                        Click="ClearSelectionButton_Click" />
+
+                                <!-- Selected Device 3-Dot Menu (Try Disable on Close for gamepads + Windows Driver Details) -->
+                                <Button x:Name="DeviceDetailsMenuButton"
+                                        IsVisible="False"
+                                        Width="28"
+                                        Height="28"
+                                        Padding="0"
+                                        CornerRadius="6"
+                                        HorizontalContentAlignment="Center"
+                                        VerticalContentAlignment="Center"
+                                        ToolTip.Tip="Device options &amp; Windows Driver Details">
+                                    <Button.Flyout>
+                                        <Flyout Placement="BottomEdgeAlignedRight">
+                                            <StackPanel Width="256" Spacing="8" Margin="2">
+                                                <!-- Gamepad-only Disable on Close option -->
+                                                <StackPanel x:Name="DisableOnCloseMenuSection"
+                                                            IsVisible="False"
+                                                            Spacing="6">
+                                                    <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+                                                        <TextBlock Grid.Column="0"
+                                                                   Text="Try Disable on Close"
+                                                                   FontSize="12.5"
+                                                                   FontWeight="Medium"
+                                                                   VerticalAlignment="Center" />
+                                                        <ToggleSwitch x:Name="DisableOnCloseToggleSwitch"
+                                                                      Grid.Column="1"
+                                                                      OnContent=""
+                                                                      OffContent=""
+                                                                      MinWidth="44"
+                                                                      Padding="0"
+                                                                      VerticalAlignment="Center"
+                                                                      IsCheckedChanged="DisableOnCloseToggleSwitch_IsCheckedChanged" />
+                                                    </Grid>
+                                                    <TextBlock Text="Automatically disable this gamepad when Controller Console exits or Windows restarts."
+                                                               FontSize="11"
+                                                               Opacity="0.68"
+                                                               TextWrapping="Wrap" />
+                                                    <Border x:Name="DisableOnCloseAdminNote"
+                                                            IsVisible="False"
+                                                            CornerRadius="6"
+                                                            Padding="8,5"
+                                                            Background="#22F59E0B"
+                                                            BorderBrush="#88F59E0B"
+                                                            BorderThickness="1">
+                                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                                                            <TextBlock Grid.Column="0"
+                                                                       Text="Requires Administrator rights"
+                                                                       FontSize="11"
+                                                                       Foreground="#F59E0B"
+                                                                       VerticalAlignment="Center"
+                                                                       TextWrapping="Wrap" />
+                                                            <Button Grid.Column="1"
+                                                                    Content="Elevate"
+                                                                    Padding="7,2"
+                                                                    FontSize="10.5"
+                                                                    Click="RestartAdminButton_Click" />
+                                                        </Grid>
+                                                    </Border>
+                                                    <Border x:Name="DisableOnCloseSeparator"
+                                                            Height="1"
+                                                            Margin="0,2"
+                                                            Background="{DynamicResource SystemControlForegroundBaseLowBrush}" />
+                                                </StackPanel>
+
+                                                <!-- Native Windows Driver Details / Device Properties -->
+                                                <Button Content="Windows Driver Details..."
+                                                        ToolTip.Tip="Open native Windows Device Properties (Update Driver, Roll Back, Disable, Uninstall)"
+                                                        HorizontalAlignment="Stretch"
+                                                        HorizontalContentAlignment="Left"
+                                                        Padding="10,6"
+                                                        FontSize="12.5"
+                                                        Background="Transparent"
+                                                        BorderThickness="0"
+                                                        Click="OpenDeviceDriverPropertiesButton_Click" />
+                                            </StackPanel>
+                                        </Flyout>
+                                    </Button.Flyout>
+                                    <Canvas Width="14" Height="14">
+                                        <Ellipse Canvas.Left="5.7" Canvas.Top="1" Width="2.6" Height="2.6"
+                                                 Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                        <Ellipse Canvas.Left="5.7" Canvas.Top="5.7" Width="2.6" Height="2.6"
+                                                 Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                        <Ellipse Canvas.Left="5.7" Canvas.Top="10.4" Width="2.6" Height="2.6"
+                                                 Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+                                    </Canvas>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Bottom Panel Dynamic Content -->
+                    <ScrollViewer x:Name="BottomScrollViewer"
+                                  Grid.Row="1"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  Padding="12">
+                        <ContentControl x:Name="BottomPanelContent" />
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Footer Status Bar -->
+        <Grid Grid.Row="4" ColumnDefinitions="*,Auto" Margin="0,10,0,0" ColumnSpacing="12">
+            <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="2">
+                <TextBlock x:Name="StatusTextBlock"
+                           Text="Scanning gaming hardware and devices..."
+                           FontSize="12"
+                           TextTrimming="CharacterEllipsis" />
+                <TextBlock Text="Closing this window hides it in the system tray. Drag the divider bar to resize panels."
+                           FontSize="11"
+                           Opacity="0.6"
+                           TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Button Content="Device Manager"
+                        ToolTip.Tip="Open classic Windows Device Manager (devmgmt.msc)"
+                        Padding="11,5"
+                        FontSize="12"
+                        Click="OpenDeviceManagerButton_Click" />
+                <Button Content="Windows Game Controllers"
+                        ToolTip.Tip="Open Windows joy.cpl to verify controller visibility"
+                        Padding="11,5"
+                        FontSize="12"
+                        Click="OpenJoyCplButton_Click" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Hardware Thermal & Fan Telemetry Status Bar -->
+        <Border x:Name="TelemetryStatusBar"
+                Grid.Row="5"
+                Margin="0,8,0,0"
+                Padding="10,4"
+                CornerRadius="7"
+                BorderThickness="1"
+                BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                Background="{DynamicResource SystemControlBackgroundAltMediumLowBrush}">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <ScrollViewer Grid.Column="0"
+                              HorizontalScrollBarVisibility="Auto"
+                              VerticalScrollBarVisibility="Disabled">
+                    <StackPanel x:Name="TelemetryReadingsPanel"
+                                Orientation="Horizontal"
+                                Spacing="10"
+                                VerticalAlignment="Center">
+                        <TextBlock Text="🌡 Reading temperatures &amp; fan speeds..."
+                                   FontSize="11.5"
+                                   Opacity="0.68"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                </ScrollViewer>
+
+                <Button x:Name="TempUnitButton"
+                        Grid.Column="1"
+                        Content="°C"
+                        Padding="7,2"
+                        FontSize="11"
+                        FontWeight="SemiBold"
+                        CornerRadius="5"
+                        VerticalAlignment="Center"
+                        ToolTip.Tip="Switch temperature units between Celsius (°C) and Fahrenheit (°F)"
+                        Click="TempUnitButton_Click" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

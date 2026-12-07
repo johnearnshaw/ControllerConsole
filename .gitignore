@@ -1,0 +1,98 @@
+# =========================
+# Build results (.NET / C#)
+# =========================
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+publish/
+out/
+dist/
+artifacts/
+
+# Portable release archives (upload to GitHub Releases instead of committing)
+*.zip
+*.7z
+*.msi
+*.msix
+
+# Compiled symbols, caches, and generated files
+*.pdb
+*.mdb
+*.cache
+*.g.cs
+*.g.i.cs
+
+# =========================
+# Visual Studio / IDEs
+# =========================
+.vs/
+.idea/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.DotSettings.user
+*.rsuser
+*.swp
+*.swo
+*~
+
+# =========================
+# NuGet & Restore Artifacts
+# =========================
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+*.nuget.dgspec.json
+project.assets.json
+project.lock.json
+project.fragment.lock.json
+
+# =========================
+# Test & Coverage Results
+# =========================
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.trx
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+coverage*.info
+
+# =========================
+# Local Runtime / Logs / OS
+# =========================
+*.log
+*.tmp
+*.bak
+settings.json
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+# macOS / Linux
+.DS_Store
+.AppleDouble
+.LSOverride
