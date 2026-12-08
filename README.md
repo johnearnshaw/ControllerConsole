@@ -115,7 +115,7 @@ dotnet run -- --show
 
 ### Package a Release ZIP
 ```powershell
-dotnet publish ControllerConsole.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -o publish\ControllerConsole-win-x64
+dotnet publish ControllerConsole.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish\ControllerConsole-win-x64
 Compress-Archive -Path publish\ControllerConsole-win-x64\* -DestinationPath publish\ControllerConsole-win-x64.zip -Force
 ```
 
